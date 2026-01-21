@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="한글 타자 연습 게임 - 떨어지는 단어를 타이핑하여 점수를 획득하세요!">
+    <title>한글 타자 게임 - Korean Typing Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- 시작 화면 -->
+    <div id="start-screen" class="screen active">
+        <div class="logo-container">
+            <h1 class="game-title">
+                <span class="title-korean">한글</span>
+                <span class="title-typing">타자</span>
+                <span class="title-game">게임</span>
+            </h1>
+            <p class="game-subtitle">떨어지는 단어를 빠르게 타이핑하세요!</p>
+        </div>
+        
+        <div class="start-content">
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="feature-icon">⌨️</div>
+                    <h3>타이핑 연습</h3>
+                    <p>한글 타자 속도를 향상시키세요</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>레벨 시스템</h3>
+                    <p>점점 어려워지는 도전</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>아이템 효과</h3>
+                    <p>특별한 아이템을 획득하세요</p>
+                </div>
+            </div>
+            
+            <button id="start-btn" class="btn btn-primary">
+                <span class="btn-text">게임 시작</span>
+                <span class="btn-icon">▶</span>
+            </button>
+            
+            <button id="how-to-play-btn" class="btn btn-secondary">게임 방법</button>
+        </div>
+    </div>
+
+    <!-- 게임 방법 화면 -->
+    <div id="how-to-play-screen" class="screen">
+        <div class="modal-content">
+            <h2>🎮 게임 방법</h2>
+            <div class="instructions">
+                <div class="instruction-item">
+                    <span class="instruction-number">1</span>
+                    <p>화면 위에서 단어가 떨어집니다.</p>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-number">2</span>
+                    <p>단어를 정확히 입력하고 Enter를 누르세요.</p>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-number">3</span>
+                    <p>단어가 바닥에 닿으면 생명이 감소합니다.</p>
+                </div>
+                <div class="instruction-item">
+                    <span class="instruction-number">4</span>
+                    <p>레벨이 올라가면 단어 수와 속도가 증가합니다.</p>
+                </div>
+            </div>
+            
+            <h3>✨ 아이템 효과</h3>
+            <div class="item-list">
+                <div class="item-info">
+                    <span class="item-badge freeze">❄️</span>
+                    <p><strong>정지</strong> - 5초간 단어가 멈춤</p>
+                </div>
+                <div class="item-info">
+                    <span class="item-badge invisible">👻</span>
+                    <p><strong>투명</strong> - 5초간 단어가 안보임</p>
+                </div>
+                <div class="item-info">
+                    <span class="item-badge speed">⚡</span>
+                    <p><strong>가속</strong> - 낙하 속도 증가 (디버프)</p>
+                </div>
+                <div class="item-info">
+                    <span class="item-badge hard">💀</span>
+                    <p><strong>어려움</strong> - 어려운 단어 추가 (디버프)</p>
+                </div>
+                <div class="item-info">
+                    <span class="item-badge chaos">🌀</span>
+                    <p><strong>혼돈</strong> - 다양한 방향에서 출현 (디버프)</p>
+                </div>
+            </div>
+            
+            <button id="back-to-start-btn" class="btn btn-secondary">돌아가기</button>
+        </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="stat-box">
+                <span class="stat-label">점수</span>
+                <span id="score" class="stat-value">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">레벨</span>
+                <span id="level" class="stat-value">1</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">생명</span>
+                <div id="lives" class="hearts">
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                    <span class="heart">❤️</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">콤보</span>
+                <span id="combo" class="stat-value combo-value">0</span>
+            </div>
+        </div>
+
+        <div id="effect-indicator" class="effect-indicator hidden">
+            <span id="effect-icon"></span>
+            <span id="effect-text"></span>
+            <span id="effect-timer"></span>
+        </div>
+
+        <div id="game-area" class="game-area">
+            <div id="words-container"></div>
+        </div>
+
+        <div class="input-container">
+            <input type="text" id="word-input" class="word-input" placeholder="단어를 입력하세요..." autocomplete="off" autofocus>
+            <div class="input-decoration"></div>
+        </div>
+
+        <button id="pause-btn" class="pause-btn">⏸️</button>
+    </div>
+
+    <!-- 일시정지 화면 -->
+    <div id="pause-screen" class="screen overlay">
+        <div class="modal-content">
+            <h2>⏸️ 일시정지</h2>
+            <button id="resume-btn" class="btn btn-primary">계속하기</button>
+            <button id="quit-btn" class="btn btn-secondary">그만두기</button>
+        </div>
+    </div>
+
+    <!-- 게임 오버 화면 -->
+    <div id="gameover-screen" class="screen">
+        <div class="gameover-content">
+            <h2 class="gameover-title">게임 오버</h2>
+            <div class="final-stats">
+                <div class="final-stat">
+                    <span class="final-stat-label">최종 점수</span>
+                    <span id="final-score" class="final-stat-value">0</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-stat-label">도달 레벨</span>
+                    <span id="final-level" class="final-stat-value">1</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-stat-label">최대 콤보</span>
+                    <span id="max-combo" class="final-stat-value">0</span>
+                </div>
+                <div class="final-stat">
+                    <span class="final-stat-label">정확도</span>
+                    <span id="accuracy" class="final-stat-value">0%</span>
+                </div>
+            </div>
+            <div class="gameover-buttons">
+                <button id="retry-btn" class="btn btn-primary">다시 시작</button>
+                <button id="home-btn" class="btn btn-secondary">홈으로</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="words.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
